@@ -415,14 +415,15 @@ export default function DocumentEditor() {
   };
 
   // Quick price calculator
-  // USD: (costPrice * profitFactor + fobCost/(containerCBM/productCbm)) / exchangeRate
+  // USD: (costPrice * profitFactor + [fobCost/(containerCBM/productCbm)]/pcsPerCtn) / exchangeRate
   // RMB: costPrice * profitFactor
-  const calcPrice = (costRmb: number, productCbm: number, _pcsPerCtn: number): number => {
+  const calcPrice = (costRmb: number, productCbm: number, pcsPerCtn: number): number => {
     if (!costRmb) return 0;
     if (currency === 'USD') {
-      if (!productCbm || productCbm <= 0 || exchangeRate <= 0) return 0;
-      const shippingPerUnit = fobCost / (containerCBM / productCbm);
-      const totalRmb = costRmb * profitFactor + shippingPerUnit;
+      if (!productCbm || productCbm <= 0 || exchangeRate <= 0 || pcsPerCtn <= 0) return 0;
+      const shippingPerCarton = fobCost / (containerCBM / productCbm);
+      const shippingPerPiece = shippingPerCarton / pcsPerCtn;
+      const totalRmb = costRmb * profitFactor + shippingPerPiece;
       return Math.round((totalRmb / exchangeRate) * 100) / 100;
     }
     return Math.round(costRmb * profitFactor * 100) / 100;
