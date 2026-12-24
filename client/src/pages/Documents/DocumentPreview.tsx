@@ -359,11 +359,11 @@ export default function DocumentPreview({ data, showRemark = false, showTotal = 
       {/* Signature */}
       <div className="mt-10 flex justify-between text-xs" style={{ pageBreakInside: 'avoid' }}>
         <div className="text-center">
-          <div className="h-24 w-40"></div>
+          <div className="signature-box h-24 w-40"></div>
           <div className="border-t border-gray-400 w-40 pt-1">Buyer's Signature</div>
         </div>
         <div className="text-center w-48">
-          <div className="h-24 w-48 relative">
+          <div className="signature-box h-24 w-48 relative">
             {sellerInfo?.signatureImage && (
               <img
                 src={sellerInfo.signatureImage}

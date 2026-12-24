@@ -456,6 +456,12 @@ export default function DocumentEditor() {
   };
 
   const selectProduct = (product: Product) => {
+    let ctnSize = '';
+    if (product.specifications) {
+      for (const [k, v] of Object.entries(product.specifications)) {
+        if (/package size/i.test(k)) { ctnSize = String(v); break; }
+      }
+    }
     const newItem: DocumentItem = {
       id: Date.now().toString() + Math.random().toString(36).slice(2, 10),
       image: product.imageUrl || '',
@@ -1143,7 +1149,11 @@ export default function DocumentEditor() {
           body { background: white !important; }
           body * { visibility: hidden !important; }
           .print-area, .print-area * { visibility: visible !important; }
-          .print-area .no-print { display: none !important; }
+          .no-print, .print-area .no-print { display: none !important; }
+          /* 后台侧边栏、面包屑头部在打印时彻底移出文档流，避免隐藏元素仍占版面产生空白尾页 */
+          [data-slot="sidebar-gap"], [data-slot="sidebar-container"], main > header { display: none !important; }
+          main { padding: 0 !important; overflow: visible !important; }
+          main .flex-1 { overflow: visible !important; }
           .print-area { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; height: auto !important; background: white !important; }
           .print-area .sticky { position: static !important; box-shadow: none !important; border: none !important; padding: 0 !important; background: white !important; }
           .print-area > div > div:last-child { max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; background: white !important; }
@@ -1176,6 +1186,7 @@ export default function DocumentEditor() {
           .print-area li { margin: 0 !important; }
           .print-area img[alt="seal"] { max-height: 90px !important; max-width: 90px !important; }
           .print-area img[alt="signature"] { max-height: 50px !important; max-width: 160px !important; }
+          .print-area .signature-box { height: 64px !important; }
           .print-area .document-preview { page-break-inside: avoid !important; }
           * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
